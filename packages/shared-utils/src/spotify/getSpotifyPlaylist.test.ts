@@ -57,12 +57,12 @@ describe('getSpotifyPlaylist', () => {
         expect(requests[0]).toEqual({ limit: 50, offset: 100 });
     }, 30_000);
 
-    it('stops at 500 tracks', async () => {
+    it('reads playlists well past 500 tracks', async () => {
         const { api } = fakeApi(1200);
         const playlist = await getSpotifyPlaylist(api as any, 'playlist-1', false);
 
-        expect(playlist?.tracks).toHaveLength(500);
-        expect(playlist?.tracks.at(-1)?.id).toBe('track-499');
+        expect(playlist?.tracks).toHaveLength(1200);
+        expect(playlist?.tracks.at(-1)?.id).toBe('track-1199');
     }, 30_000);
 
     it('stops at the first page when simplified', async () => {

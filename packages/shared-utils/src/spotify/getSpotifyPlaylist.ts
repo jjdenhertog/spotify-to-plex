@@ -2,8 +2,8 @@ import { GetSpotifyPlaylist } from "@spotify-to-plex/shared-types/spotify/GetSpo
 import { MaxInt, Page, PlaylistedTrack, SpotifyApi, Track } from "@spotify/web-api-ts-sdk";
 
 const PAGE_SIZE = 50;
-// ponytail: hard cap on how many tracks a playlist contributes; raise if bigger playlists matter
-const MAX_TRACKS = 500;
+// Spotify's own maximum playlist size: a guard against a runaway loop, not a limit users should hit
+const MAX_TRACKS = 10_000;
 // ~350ms delay = ~171 requests/minute (under the ~180 req/min limit with safety margin)
 const PAGE_DELAY = 350;
 
